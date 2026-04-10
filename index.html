@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0B7A8A">
+<meta name="description" content="BIOTRUST Diagnostic Centre - Book Blood Test, ECG, X-Ray, Ultrasound, EEG, ECHO online. Home collection available in Muzaffarpur.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BIOTRUST">
+<title>BIOTRUST Diagnostic Centre – Muzaffarpur</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast"></div>
+<div id="pwa-banner">
+  <div class="pwa-info">
+    <div class="pwa-icon">🧬</div>
+    <div><strong>BIOTRUST App Install Karein</strong><span>Phone ke home screen pe add karein – Free!</span></div>
+  </div>
+  <div class="pwa-btns">
+    <button class="pwa-install" id="pwaInstallBtn">📲 Install</button>
+    <button class="pwa-dismiss" id="pwaDismiss">✕</button>
+  </div>
+</div>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🧬</div>
+    <div class="logo-text"><span>BIOTRUST</span><small>Diagnostic Centre</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#prices">Prices</a></li>
+    <li><a href="#booking">Book Test</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button id="installBtn" onclick="triggerInstall()">📲 App Install</button>
+    <a href="#booking" class="nav-cta">📋 Book Now</a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav" onclick="closeMobileNav(event)">
+  <div class="mobile-nav-inner">
+    <a href="#services" onclick="closeMobileNav()">🧪 Services</a>
+    <a href="#prices" onclick="closeMobileNav()">💰 Price List</a>
+    <a href="#booking" onclick="closeMobileNav()">📋 Book Test</a>
+    <a href="#locations" onclick="closeMobileNav()">📍 Locations</a>
+    <a href="tel:9097474003" onclick="closeMobileNav()">📞 9097474003</a>
+    <a href="tel:9572204005" onclick="closeMobileNav()">📞 9572204005</a>
+    <a href="https://wa.me/919097474003" target="_blank" onclick="closeMobileNav()">💬 WhatsApp</a>
+  </div>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">✅ Muzaffarpur Ka Trusted Diagnostic Centre</div>
+    <h1>Accurate Reports.<br><span>Reliable Results.</span><br>Easy Booking.</h1>
+    <p class="hero-sub">Blood Test, ECG, X-Ray, Ultrasound, EEG, ECHO – online book karein ya ghar pe collection ke liye request karein. Muzaffarpur ka sabse bharosemand diagnostic centre.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">🏠 Home Collection Book Karein</a>
+      <a href="#prices" class="btn-outline">💰 Price List Dekhein</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>10,000+</strong><span>Tests Done</span></div>
+      <div class="stat"><strong>2</strong><span>Centres</span></div>
+      <div class="stat"><strong>24hr</strong><span>Report Delivery</span></div>
+      <div class="stat"><strong>100%</strong><span>Accurate Reports</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-tag">Hamare Services</div>
+  <h2>Sabhi Tests Ek Hi Jagah</h2>
+  <p class="section-sub">Advanced equipment aur certified professionals ke saath accurate diagnosis guaranteed.</p>
+  <div class="services-grid">
+    <div class="service-card" onclick="bookService('All Blood Tests (Package)')">
+      <div class="service-icon">🩸</div><h3>Blood Tests</h3>
+      <p>CBC, LFT, KFT, Thyroid, Diabetes, Lipid Profile &amp; 100+ tests</p>
+      <span class="book-link">Book Now →</span>
+    </div>
+    <div class="service-card" onclick="bookService('ECG')">
+      <div class="service-icon">❤️</div><h3>ECG</h3>
+      <p>12-lead ECG with immediate results &amp; expert review</p>
+      <span class="book-link">Book Now →</span>
+    </div>
+    <div class="service-card" onclick="bookService('X-Ray – Chest (PA View)')">
+      <div class="service-icon">🦴</div><h3>X-Ray</h3>
+      <p>Digital X-Ray – chest, bones, spine and all body parts</p>
+      <span class="book-link">Book Now →</span>
+    </div>
+    <div class="service-card" onclick="bookService('Ultrasound – Abdomen')">
+      <div class="service-icon">🔊</div><h3>Ultrasound</h3>
+      <p>Abdomen, pelvis, obstetric, thyroid &amp; whole abdomen scans</p>
+      <span class="book-link">Book Now →</span>
+    </div>
+    <div class="service-card" onclick="bookService('EEG')">
+      <div class="service-icon">🧠</div><h3>EEG</h3>
+      <p>Brain activity monitoring &amp; epilepsy detection</p>
+      <span class="book-link">Book Now →</span>
+    </div>
+    <div class="service-card" onclick="bookService('ECHO (Echocardiography)')">
+      <div class="service-icon">💓</div><h3>ECHO</h3>
+      <p>Heart structure &amp; function detailed analysis</p>
+      <span class="book-link">Book Now →</span>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="section-tag">Transparent Pricing</div>
+  <h2>Test Price List</h2>
+  <p class="section-sub">Koi hidden charges nahi. Sab kuch transparent.</p>
+  <div class="price-tabs">
+    <button class="tab active" onclick="filterPrices('all',this)">All Tests</button>
+    <button class="tab" onclick="filterPrices('blood',this)">🩸 Blood</button>
+    <button class="tab" onclick="filterPrices('imaging',this)">🦴 Imaging</button>
+    <button class="tab" onclick="filterPrices('cardiac',this)">❤️ Cardiac</button>
+    <button class="tab" onclick="filterPrices('neuro',this)">🧠 Neuro</button>
+  </div>
+  <input class="price-search" type="text" placeholder="🔍 Test search karein..." oninput="searchPrices(this.value)" id="priceSearch">
+  <div class="price-table-wrap">
+    <table class="price-table">
+      <thead><tr><th>Test Name</th><th>Category</th><th>Collection</th><th>Price (₹)</th><th>Book</th></tr></thead>
+      <tbody id="priceBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="section-tag">Online Booking</div>
+  <h2>Test Book Karein</h2>
+  <p class="section-sub">Form fill karein – 30 minutes mein confirmation call aayegi.</p>
+  <div class="booking-grid">
+    <div>
+      <div class="booking-form-card" id="bookingForm">
+        <h3 style="font-size:1.05rem;font-weight:800;margin-bottom:20px;color:var(--teal);">📋 Appointment Form</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Pura Naam *</label>
+            <input type="text" id="fname" placeholder="Apna naam likhein">
+            <div class="field-error" id="err-fname">Naam zaroori hai (min 2 letters)</div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="fphone" placeholder="10 digit number" maxlength="10">
+            <div class="field-error" id="err-fphone">Valid 10 digit number daalen</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Test Select Karein *</label>
+          <select id="ftest">
+            <option value="">-- Test choose karein --</option>
+            <optgroup label="🩸 Blood Tests">
+              <option>All Blood Tests (Package)</option>
+              <option>CBC – Complete Blood Count</option>
+              <option>Blood Sugar – Fasting</option>
+              <option>Blood Sugar – PP (Post Prandial)</option>
+              <option>HbA1c (Diabetes Control)</option>
+              <option>Thyroid Profile (T3/T4/TSH)</option>
+              <option>Lipid Profile</option>
+              <option>Liver Function Test (LFT)</option>
+              <option>Kidney Function Test (KFT)</option>
+              <option>Urine Routine Examination</option>
+              <option>Vitamin D</option>
+              <option>Vitamin B12</option>
+              <option>Dengue NS1 Antigen</option>
+            </optgroup>
+            <optgroup label="❤️ Cardiac">
+              <option>ECG</option>
+              <option>ECHO (Echocardiography)</option>
+            </optgroup>
+            <optgroup label="🦴 Imaging">
+              <option>X-Ray – Chest (PA View)</option>
+              <option>X-Ray – Any Part</option>
+              <option>Ultrasound – Abdomen</option>
+              <option>Ultrasound – Pelvis</option>
+              <option>Ultrasound – Whole Abdomen</option>
+              <option>Ultrasound – Obstetric</option>
+            </optgroup>
+            <optgroup label="🧠 Neuro">
+              <option>EEG</option>
+            </optgroup>
+          </select>
+          <div class="field-error" id="err-ftest">Test select karna zaroori hai</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="fdate" min="2026-03-18">
+            <div class="field-error" id="err-fdate">Date select karein</div>
+          </div>
+          <div class="form-group">
+            <label>Time Slot</label>
+            <select id="ftime">
+              <option>7:00 AM – 9:00 AM</option>
+              <option>9:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 3:00 PM</option>
+              <option>3:00 PM – 6:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Collection Type *</label>
+          <select id="fcollection" onchange="toggleAddress()">
+            <option value="home">🏠 Home Collection (Free)</option>
+            <option value="centre">🏥 Centre Visit – Juran Chapra Road, Muzaffarpur</option>
+          </select>
+        </div>
+        <div class="form-group" id="addressGroup">
+          <label>Ghar Ka Address *</label>
+          <textarea id="faddress" placeholder="Pura address likhein – mohalla, road, landmark..."></textarea>
+          <div class="field-error" id="err-faddress">Address zaroori hai home collection ke liye</div>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="fpayment">
+            <option value="upi">📱 UPI (GPay / PhonePe / Paytm)</option>
+            <option value="cash">💵 Cash on Visit / Collection</option>
+            <option value="card">💳 Card Payment (Centre pe)</option>
+            <option value="after">📋 Pay After Report</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Note / Special Request (Optional)</label>
+          <textarea id="fnote" placeholder="Koi bhi special requirement..."></textarea>
+        </div>
+        <button class="submit-btn" id="submitBtn" onclick="submitBooking()">📅 Booking Confirm Karein →</button>
+      </div>
+      <div id="bookingSuccess">
+        <div class="success-icon">✅</div>
+        <h3>Booking Confirmed!</h3>
+        <div class="booking-ref" id="bookingRef"></div>
+        <p id="successDetails"></p>
+        <p style="margin-top:10px;"><strong>📞 Hum aapko call karenge:</strong><br>
+          <a href="tel:9097474003" style="color:var(--teal);font-weight:800;">9097474003</a> |
+          <a href="tel:9572204005" style="color:var(--teal);font-weight:800;">9572204005</a>
+        </p>
+        <p style="margin-top:8px;font-size:.8rem;color:var(--muted);">📸 Screenshot le lein ya number save kar lein</p>
+        <button class="back-btn" onclick="resetBooking()">🔄 Naya Booking Karein</button>
+      </div>
+    </div>
+    <div class="booking-info">
+      <h3>Kyu Hamse Book Karein?</h3>
+      <div class="info-item">
+        <div class="info-icon">🏠</div>
+        <div><h4>Free Home Collection</h4><p>Ghar baithe sample collection. Muzaffarpur aur aas paas ke areas mein available.</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">⚡</div>
+        <div><h4>Fast Report Delivery</h4><p>Zyaadatar reports 24 ghante mein. Urgent 4–6 ghante mein possible.</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div><h4>WhatsApp Pe Report</h4><p>Digital reports directly WhatsApp pe milenge. Dobara aane ki zaroorat nahi.</p></div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🔬</div>
+        <div><h4>Certified Quality</h4><p>Standard protocols aur certified equipment se accurate results guaranteed.</p></div>
+      </div>
+      <div class="info-item" style="border-left-color:var(--green);">
+        <div class="info-icon">📞</div>
+        <div><h4>Abhi Call Karein</h4>
+          <p><a href="tel:9097474003" style="color:var(--teal);font-weight:800;font-size:.95rem;">📞 9097474003</a><br>
+          <a href="tel:9572204005" style="color:var(--teal);font-weight:800;font-size:.95rem;">📞 9572204005</a><br>
+          <span style="font-size:.76rem;">7 AM – 8 PM</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="payment" id="payment">
+  <div class="section-tag">Payment Methods</div>
+  <h2>Flexible Payment Options</h2>
+  <p class="section-sub">Apni suvidha ke hisaab se pay karein.</p>
+  <div class="payment-grid">
+    <div class="pay-card">
+      <div class="pay-icon">📱</div><h3>UPI Payment</h3>
+      <p>Turant payment – koi extra charge nahi</p>
+      <div class="upi-logos"><span class="upi-logo">GPay</span><span class="upi-logo">PhonePe</span><span class="upi-logo">Paytm</span></div>
+    </div>
+    <div class="pay-card"><div class="pay-icon">💵</div><h3>Cash on Visit</h3><p>Centre ya home collection ke waqt cash de sakte hain</p></div>
+    <div class="pay-card"><div class="pay-icon">💳</div><h3>Card Payment</h3><p>Debit &amp; credit cards centre par accepted hain</p></div>
+    <div class="pay-card"><div class="pay-icon">📋</div><h3>Pay After Report</h3><p>Report milne ke baad payment karein – selected tests ke liye</p></div>
+  </div>
+</section>
+
+<section id="locations">
+  <div class="section-tag">Hamare Centres</div>
+  <h2>Muzaffarpur Mein 2 Locations</h2>
+  <p class="section-sub">Dono jagah se home collection bhi available hai.</p>
+  <div class="locations-grid">
+    <div class="loc-card">
+      <div class="loc-card-header"><h3>🏥 Main Branch</h3><span>Juran Chapra Road</span></div>
+      <div class="loc-card-body">
+        <div class="loc-detail"><div class="icon">📍</div><p><strong>Juran Chapra Road No. 2</strong><br>Muzaffarpur – 842001, Bihar</p></div>
+        <div class="loc-detail"><div class="icon">🕐</div><p>Mon–Sat: 7:00 AM – 8:00 PM<br>Sunday: 8:00 AM – 2:00 PM</p></div>
+        <div class="loc-detail"><div class="icon">🧪</div><p>All Tests – Blood, ECG, X-Ray, Ultrasound, EEG, ECHO</p></div>
+        <a href="https://maps.google.com/?q=Juran+Chapra+Road+No+2+Muzaffarpur+842001+Bihar" target="_blank" class="map-btn">🗺️ Google Maps Pe Dekho</a>
+        <a href="tel:9097474003" class="call-btn">📞 9097474003 – Call Karein</a>
+      </div>
+    </div>
+    <div class="loc-card">
+      <div class="loc-card-header" style="background:linear-gradient(135deg,#1A4FAD,#0B7A8A);"><h3>🩸 Blood Collection Point</h3><span>Shahpur Maricha Chowk</span></div>
+      <div class="loc-card-body">
+        <div class="loc-detail"><div class="icon">📍</div><p><strong>Shahpur Maricha Chowk</strong><br>Mahua Road, Muzaffarpur – 844112, Bihar</p></div>
+        <div class="loc-detail"><div class="icon">🕐</div><p>Mon–Sat: 7:00 AM – 2:00 PM<br>Sunday: 8:00 AM – 12:00 PM</p></div>
+        <div class="loc-detail"><div class="icon">🏠</div><p>Home Collection Available – Is area ke sabhi patients ke liye</p></div>
+        <a href="https://maps.google.com/?q=Shahpur+Maricha+Chowk+Mahua+Road+Muzaffarpur+844112+Bihar" target="_blank" class="map-btn">🗺️ Google Maps Pe Dekho</a>
+        <a href="tel:9572204005" class="call-btn">📞 9572204005 – Call Karein</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="section-tag">Kyu BIOTRUST?</div>
+  <h2>Accurate &amp; Reliable Reports</h2>
+  <p class="section-sub">Quality healthcare with patient comfort at the core.</p>
+  <div class="why-grid">
+    <div class="why-card"><div class="icon">🏆</div><h3>Trusted Quality</h3><p>Standardised testing protocols – consistently accurate results</p></div>
+    <div class="why-card"><div class="icon">⚡</div><h3>Quick Reports</h3><p>24 ghante mein reports, urgent mein 4–6 ghante</p></div>
+    <div class="why-card"><div class="icon">🏠</div><h3>Free Home Collection</h3><p>Ghar baithe sample collection – koi extra charge nahi</p></div>
+    <div class="why-card"><div class="icon">💰</div><h3>Affordable Rates</h3><p>Transparent pricing – koi hidden charge nahi</p></div>
+    <div class="why-card"><div class="icon">📱</div><h3>WhatsApp Reports</h3><p>Reports seedha WhatsApp pe – instant delivery</p></div>
+  </div>
+</section>
+
+<div class="contact-strip" id="contact">
+  <span>📍 Juran Chapra Rd No.2, MFP 842001 | Shahpur Maricha Chowk, Mahua Rd, MFP 844112</span>
+  <div class="phone-links">
+    <a href="tel:9097474003">📞 9097474003</a>
+    <a href="tel:9572204005">📞 9572204005</a>
+    <a href="https://wa.me/919097474003?text=Hello%20BIOTRUST%2C%20test%20book%20karna%20hai" target="_blank">💬 WhatsApp</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><div class="logo-icon">🧬</div><div class="logo-text"><span>BIOTRUST</span><small style="color:rgba(255,255,255,.4);">Diagnostic Centre</small></div></div>
+      <p>Muzaffarpur ke logon ko accurate aur reliable diagnostic services dene ke liye committed. Affordable pricing ke saath quality healthcare.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#prices">Price List</a></li>
+        <li><a href="#booking">Book a Test</a></li>
+        <li><a href="#locations">Locations</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact Us</h4>
+      <ul>
+        <li><a href="tel:9097474003">📞 9097474003</a></li>
+        <li><a href="tel:9572204005">📞 9572204005</a></li>
+        <li><a href="https://wa.me/919097474003" target="_blank">💬 WhatsApp Us</a></li>
+        <li><a href="#locations">📍 Muzaffarpur, Bihar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 BIOTRUST Diagnostic Centre. All rights reserved.</p>
+    <p style="color:var(--gold);">Accurate &amp; Reliable Reports ✅</p>
+  </div>
+</footer>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
